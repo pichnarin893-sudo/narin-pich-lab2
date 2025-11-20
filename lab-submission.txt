@@ -1,0 +1,132 @@
+LAB SUBMISSION REPORT
+Name: Narin Pich
+Student ID: IDTB090130
+
+-------------------------------------------
+1. Building the Docker Image
+-------------------------------------------
+In this step, I learned how to use the `docker build` command to create a container image from a Dockerfile.
+This helped me understand how Docker takes application code and dependencies and packages them into a reusable image.
+
+Command used:
+docker build -t getting-started .
+
+Key learning:
+- Dockerfile instructions define how the environment is created.
+- The tag (name:version) helps identify and reuse the image.
+
+
+-------------------------------------------
+2. Verifying the Image with `docker images`
+-------------------------------------------
+I listed all locally stored Docker images and confirmed my image was created successfully.
+
+Command:
+docker images
+
+Key learning:
+- Images are stored locally and can be reused, shared, or deleted.
+- Every image has a repository name, tag, ID, and size.
+
+
+-------------------------------------------
+3. Running the Application with `docker run`
+-------------------------------------------
+I learned how to start a container from an image using mapped ports so I can access the app in a browser.
+
+Command:
+docker run -d -p 3000:3000 getting-started
+
+Key learning:
+- `-d` runs the container in detached mode.
+- `-p host_port:container_port` forwards network traffic to the container.
+
+
+-------------------------------------------
+4. Running on Play With Docker
+-------------------------------------------
+I tested my container in a cloud environment using Play With Docker.
+
+Key learning:
+- Images can be shared and run anywhere Docker is installed.
+- Publishing to Docker Hub enables easy deployment on other systems.
+
+
+-------------------------------------------
+5. Pushing Image to Docker Hub
+-------------------------------------------
+I uploaded the image to Docker Hub so it can be accessed remotely.
+
+Commands:
+docker tag getting-started <dockerhub-username>/getting-started
+docker push <dockerhub-username>/getting-started
+
+Key learning:
+- Docker Hub works like GitHub but for container images.
+- Tagging is required before pushing, especially when hosting under a username namespace.
+
+
+-------------------------------------------
+6. Running with Docker Compose
+-------------------------------------------
+I used Docker Compose to run multiple containers (app + MySQL) together.
+
+Command:
+docker compose up -d
+
+Key learning:
+- Compose simplifies multi-container applications.
+- Services communicate through a shared internal network defined in `compose.yaml`.
+
+
+-------------------------------------------
+7. Checking Running Containers (`docker ps`)
+-------------------------------------------
+I verified that multiple services were running properly.
+
+Command:
+docker ps
+
+Key learning:
+- Each service becomes its own container.
+- Names and ports help identify and debug running containers.
+
+
+-------------------------------------------
+8. Persisting Data with Docker Volumes
+-------------------------------------------
+I confirmed a volume was created to persist MySQL data.
+
+Command:
+docker volume ls
+
+Key learning:
+- Volumes allow data to survive even if a container is removed or recreated.
+- They are essential for databases in production.
+
+
+-------------------------------------------
+9. Viewing the Application in Browser
+-------------------------------------------
+Finally, I accessed the web app via the browser to ensure everything worked as expected.
+
+URL:
+http://localhost:3000
+
+Key learning:
+- Proper container networking and dependencies are required for the application to function correctly.
+
+
+-------------------------------------------
+SUMMARY
+-------------------------------------------
+In this lab, I learned how to:
+- Build and run Docker images
+- Push and pull images to/from Docker Hub
+- Use Docker Compose for multi-container environments
+- Use Docker volumes for persistent storage
+- Deploy applications locally and remotely
+
+Overall, this lab improved my understanding of containerization and managing application environments efficiently.
+
+
